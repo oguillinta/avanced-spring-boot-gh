@@ -1,0 +1,99 @@
+import org.openapitools.generator.gradle.plugin.tasks.GenerateTask
+
+plugins {
+    id 'java'
+    id 'org.openapi.generator' version '7.0.1'
+    id 'org.springframework.boot' version '3.3.3'
+    id 'io.spring.dependency-management' version '1.1.6'
+}
+
+group = 'com.iogui.apps'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Spring Boot Dependencies
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+
+    // OpenAPI/Swagger Dependencies
+    implementation 'org.openapitools:jackson-databind-nullable:0.2.6'
+
+    // Swagger Annotations
+    implementation 'io.swagger.core.v3:swagger-annotations:2.2.15'
+
+    implementation 'org.springframework.boot:spring-boot-starter-hateoas'
+
+    // Spring Security + OAuth2
+    //implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
+
+    implementation 'io.jsonwebtoken:jjwt-api:0.12.6'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.6'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.6'
+
+    implementation 'org.springframework.boot:spring-boot-starter-mail'
+
+    runtimeOnly 'com.mysql:mysql-connector-j'
+
+
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+openApiGenerate {
+    generatorName = "spring"
+    inputSpec = "${project.rootDir}/src/main/resources/api/openapi.yaml"
+    outputDir = "${layout.buildDirectory.get()}/generated/v1"
+    apiPackage = "com.iogui.apps.loans.evaluation.api.v1"
+    modelPackage = "com.iogui.apps.loans.evaluation.model.v1"
+
+    configOptions = [
+            sourceFolder        : "src/gen/java/main",
+            useSpringBoot3      : "true",
+            interfaceOnly       : "true",
+            useJakartaEe        : "true",
+            skipDefaultInterface: "true",
+            useTags: "true",
+            hideGenerationTimestamp: "true",]
+}
+
+tasks.register('openApiGenerateV2', GenerateTask) {
+    generatorName = "spring"
+    inputSpec = "${project.rootDir}/src/main/resources/api/openapi-v2.yaml"
+    outputDir = "${layout.buildDirectory.get()}/generated/v2"
+    apiPackage = "com.iogui.apps.loans.evaluation.api.v2"
+    modelPackage = "com.iogui.apps.loans.evaluation.model.v2"
+
+    configOptions = [
+            sourceFolder           : "src/gen/java/main",
+            useSpringBoot3         : "true",
+            interfaceOnly          : "true",
+            useJakartaEe           : "true",
+            skipDefaultInterface   : "true",
+            useTags                : "true",
+            hideGenerationTimestamp: "true",]
+}
+
+tasks.named('compileJava') {
+    dependsOn('openApiGenerate', 'openApiGenerateV2')
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir "$buildDir/generated/v1/src/gen/java/main"
+            srcDir "$buildDir/generated/v2/src/gen/java/main"
+        }
+    }
+}
+
+
+test {
+    useJUnitPlatform()
+}
+

@@ -1,0 +1,1043 @@
+openapi: 3.0.0
+info:
+  title: API Loan Evaluation v1
+  version: 2.0.0
+  description: API to manage customers and loans evaluation
+servers:
+  - url: http://localhost:9091
+
+tags:
+  - name: customers-command
+    description: Write operations (create, update, delete) for customers
+  - name: customers-query
+    description: Read-only operations for customers
+  - name: loan-applications-command
+    description: Write operations (create, update, delete) for loans
+  - name: loan-applications-query
+    description: Read-only operations for customers for loans
+
+paths:
+  /customers:
+    get:
+      tags:
+        - customers-query
+      summary: Get all customers
+      operationId: getAllCustomers
+      description: Return a list with all customers.
+      responses:
+        "200":
+          description: List of customers retrieved
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CustomerResponse"
+        "403":
+          description: Insufficient permissions to get customer
+        "500":
+          description: Error when getting customers
+    post:
+      tags:
+        - customers-command
+      summary: Create customer
+      operationId: createCustomer
+      description: Create a new customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CustomerRequest"
+      responses:
+        "201":
+          description: Customer created successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CustomerResponse"
+        "403":
+          description: Insufficient permissions to get customer
+        "500":
+          description: Error when creating customer
+
+  /customers/{customerId}:
+    get:
+      tags:
+        - customers-query
+      summary: Get customer by id
+      operationId: getCustomerById
+      description: Return a customer based on a given id
+      parameters:
+        - name: customerId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: The customer id
+      responses:
+        "200":
+          description: Customer found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CustomerResponse"
+        "403":
+          description: Insufficient permissions to get customer
+        "404":
+          description: No customer found
+        "500":
+          description: Error when retrieving customer
+
+  /customers/{customerId}/hateoas:
+    get:
+      tags:
+        - customers-query
+      summary: Get customer by with hahteoas links
+      operationId: getCustomerByIdWithHateoas
+      description: Return a customer based on a given id
+      parameters:
+        - name: customerId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: The customer id
+      responses:
+        "200":
+          description: Customer found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CustomerResourceModel"
+        "403":
+          description: Insufficient permissions to get customer
+        "404":
+          description: No customer found
+        "500":
+          description: Error when retrieving customer
+
+  /customers/{customerId}/financial-profile:
+    put:
+      tags:
+        - customers-command
+      summary: Update customer financial profile
+      operationId: updateCustomerFinancialProfile
+      description: Update the financial profile of a customer.
+      parameters:
+        - name: customerId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Customer ID to update
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FinancialProfileRequest"
+      responses:
+        "204":
+          description: Customer financial profile updated successfully
+        "403":
+          description: Insufficient permissions to update customer
+        "404":
+          description: Customer not found
+        "500":
+          description: Error when updating the customer financial profile
+
+  /customers/{customerId}/loan-applications:
+    get:
+      tags:
+        - customers-query
+      summary: Get loan applications by customer id
+      operationId: getLoanApplicationsByCustomer
+      description: Return a list of loan applications for a given customer id
+      parameters:
+        - name: customerId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: The customer id
+      responses:
+        "200":
+          description: Loan applications found
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LoanApplicationDetailedResponse"
+        "403":
+          description: Insufficient permissions to get loan applications
+        "404":
+          description: Customer not found
+        "500":
+          description: Error when retrieving loan applications
+
+  /customers/search:
+    get:
+      tags:
+        - customers-query
+      summary: Search paged customers with filters
+      operationId: searchCustomersByName
+      description: Return a paginated list of customers filtered by name.
+      parameters:
+        - name: name
+          in: query
+          schema:
+            type: string
+          description: Name to search (firstName or lastName)
+        - name: email
+          in: query
+          schema:
+            type: string
+          description: Email to search
+        - name: city
+          in: query
+          schema:
+            type: string
+          description: City filter
+        - name: state
+          in: query
+          schema:
+            type: string
+          description: State filter
+        - name: country
+          in: query
+          schema:
+            type: string
+          description: Country filter
+        - name: minIncome
+          in: query
+          schema:
+            type: number
+            format: decimal
+          description: Minimum monthly income
+        - name: maxIncome
+          in: query
+          schema:
+            type: number
+            format: decimal
+          description: Maximum monthly income
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 0
+            minimum: 0
+          description: Page number (starting from 0)
+        - name: size
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 10
+            minimum: 1
+            maximum: 100
+          description: Page size
+      responses:
+        "200":
+          description: Customers found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PagedCustomerResponse"
+        "400":
+          description: Invalid search parameters
+        "500":
+          description: Internal server error
+  /loan-applications:
+    get:
+      tags:
+        - loan-applications-query
+      summary: Get loan applications by a given status
+      operationId: getLoanApplicationsByStatus
+      description: Return a list with loan applications filtered by status.
+      parameters:
+        - name: status
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Status to filter loan applications by
+      responses:
+        "200":
+          description: A list of loan applications
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LoanApplicationResponse"
+        "403":
+          description: Insufficient permissions to get loan applications
+        "500":
+          description: Error when getting loan applications for the given criteria
+
+  /loan-applications/search:
+    get:
+      tags:
+        - loan-applications-query
+      summary: Search loan applications by filter
+      operationId: searchLoanApplications
+      description: Return a list with loan applications filtered by fields.
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Status to filter loan applications by
+
+        - name: customerId
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+          description: Customer ID to filter by
+
+        - name: customerName
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Customer name to search (searches firstName and lastName)
+
+        - name: minAmount
+          in: query
+          required: false
+          schema:
+            type: number
+            format: decimal
+          description: Minimum requested amount
+
+        - name: maxAmount
+          in: query
+          required: false
+          schema:
+            type: number
+            format: decimal
+          description: Maximum requested amount
+
+        - name: submittedAfter
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date-time
+          description: Filter applications submitted after this date
+
+        - name: submittedBefore
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date-time
+          description: Filter applications submitted before this date
+
+      responses:
+        "200":
+          description: A list of filtered loan applications
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LoanApplicationResponse"
+        "403":
+          description: Insufficient permissions to get loan applications
+        "500":
+          description: Error when getting loan applications for the given criteria
+
+  /loan-applications/:
+    post:
+      tags:
+        - loan-applications-command
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoanApplicationRequest"
+      summary: Submit loan application
+      operationId: submitLoanApplication
+      description: Submit a new loan application
+      responses:
+        "201":
+          description: Loan application created successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoanApplicationResourceModel"
+        "403":
+          description: Insufficient permissions to create the loan application
+        "500":
+          description: Error when creating loan application
+
+  /loan-applications/{loanApplicationId}:
+    get:
+      tags:
+        - loan-applications-query
+      summary: Get loan application by id
+      operationId: getLoanApplicationById
+      description: Return a loan application based on a given id
+      parameters:
+        - name: loanApplicationId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: The loan application id
+      responses:
+        "200":
+          description: Loan application found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoanApplicationResponse"
+        "403":
+          description: Insufficient permissions to get loan application
+        "404":
+          description: No loan application found
+        "500":
+          description: Error when retrieving loan application
+
+  /loan-applications/{loanApplicationId}/risk-assessment:
+    post:
+      tags:
+        - loan-applications-command
+      summary: Perform risk assessment
+      operationId: performRiskAssessment
+      description: Perform a risk assessment on a loan application
+      parameters:
+        - name: loanApplicationId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Loan application id to perform risk assessment on
+      responses:
+        "204":
+          description: Risk assessment completed successfully
+        "403":
+          description: Insufficient permissions to perform the risk assessment
+        "404":
+          description: Loan application not found
+        "500":
+          description: Error when retrieving loan application
+
+  /loan-applications/{loanApplicationId}/decision:
+    post:
+      tags:
+        - loan-applications-command
+      summary: Perform loan application decision
+      operationId: decideOnLoanApplication
+      description: Decide on loan application
+      parameters:
+        - name: loanApplicationId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Loan application id to perform decision on
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DecideOnLoanApplicationRequest"
+      responses:
+        "201":
+          description: Decision added successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoanApplicationResourceModel"
+        "403":
+          description: Insufficient permissions to decide on loan application
+        "404":
+          description: Loan application not found
+        "500":
+          description: Error when decision was added
+
+  /loan-applications/{loanApplicationId}/loan-application-offer:
+    post:
+      tags:
+        - loan-applications-command
+      summary: Submit a loan application offer
+      operationId: submitLoanApplicationOffer
+      description: Submit loan application offer
+      parameters:
+        - name: loanApplicationId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Loan application id to add the offer to
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoanApplicationOfferRequest"
+      responses:
+        "204":
+          description: Loan application offer submitted successfully
+        "403":
+          description: Insufficient permissions to submit loan application offer
+        "404":
+          description: Loan application not found
+        "500":
+          description: Error when loan application offer was submitted
+
+  /loan-applications/{loanApplicationId}/offers/{offerId}/accept:
+    post:
+      tags:
+        - loan-applications-command
+      summary: Accept a loan application offer
+      operationId: acceptLoanApplicationOffer
+      description: Accept a loan application offer
+      parameters:
+        - name: loanApplicationId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Loan application id to add the offer to
+        - name: offerId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AcceptLoanOfferRequest"
+      responses:
+        "204":
+          description: Loan application offer accepted successfully
+        "403":
+          description: Insufficient permissions to accept loan application offer
+        "404":
+          description: Loan application not found
+        "500":
+          description: Error when loan application offer was accepted
+
+  /loan-applications/{loanApplicationId}/offers/{offerId}/reject:
+    post:
+      tags:
+        - loan-applications-command
+      summary: Reject a loan application offer
+      operationId: rejectLoanApplicationOffer
+      description: Reject a loan application offer
+      parameters:
+        - name: loanApplicationId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Loan application id to add the offer to
+        - name: offerId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RejectLoanOfferRequest"
+      responses:
+        "204":
+          description: Loan application offer rejected successfully
+        "403":
+          description: Insufficient permissions to reject loan application offer
+        "404":
+          description: Loan application not found
+        "500":
+          description: Error when loan application offer was rejected
+
+components:
+  schemas:
+    Link:
+      type: object
+      properties:
+        href:
+          type: string
+          format: uri
+          description: The URL of the link
+        templated:
+          type: boolean
+          description: Indicates whether the link is templated
+      required:
+        - href
+    Links:
+      type: object
+      description: A collection of links
+      additionalProperties:
+        $ref: "#/components/schemas/Link"
+
+    DecisionTypeRequest:
+      type: string
+      enum:
+        - APPROVED
+        - REJECTED
+    DecisionType:
+      type: string
+      enum:
+        - APPROVED
+        - REJECTED
+    Money:
+      type: object
+      required:
+        - amount
+        - currency
+      properties:
+        amount:
+          type: number
+          format: decimal
+        currency:
+          type: string
+          format: "USD"
+    MoneyRequest:
+      type: object
+      required:
+        - amount
+        - currency
+      properties:
+        amount:
+          type: number
+          format: decimal
+          description: "Monetary amount"
+        currency:
+          type: string
+          description: "Currency code, e.g., USD"
+          enum:
+            - USD
+    CustomerResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: UUID
+        firstName:
+          type: string
+        lastName:
+          type: string
+        email:
+          type: string
+        phoneNumber:
+          type: string
+        street:
+          type: string
+        city:
+          type: string
+        state:
+          type: string
+        zipCode:
+          type: string
+        country:
+          type: string
+        monthlyIncome:
+          type: number
+          format: decimal
+        monthlyExpenses:
+          type: number
+          format: decimal
+        existingDebt:
+          type: number
+          format: decimal
+        yearsOfEmployment:
+          type: integer
+        debtToIncomeRatio:
+          type: number
+          format: decimal
+    CustomerRequest:
+      type: object
+      required:
+        - firstName
+        - lastName
+        - email
+      properties:
+        id:
+          type: string
+          format: UUID
+          description: ID of the customer
+        firstName:
+          type: string
+          description: Name of the customer
+          minLength: 5
+          maxLength: 100
+        lastName:
+          type: string
+          description: Lastname of the customer
+          minLength: 5
+          maxLength: 100
+        email:
+          type: string
+          description: Email of the customer
+          minLength: 10
+          maxLength: 50
+          pattern: "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
+        phoneNumber:
+          type: string
+          description: Phone number of the customer
+          minLength: 9
+          maxLength: 9
+        street:
+          type: string
+          description: Street where the customer lives in
+          minLength: 10
+          maxLength: 200
+        city:
+          type: string
+          description: City where the customer lives in
+          minLength: 5
+          maxLength: 30
+        state:
+          type: string
+          description: State where the customer lives in
+          minLength: 5
+          maxLength: 30
+        zipCode:
+          type: string
+          description: Zip Code which belongs to the customer city
+          minLength: 3
+          maxLength: 15
+        country:
+          type: string
+          description: Country where the customer lives in
+          minLength: 5
+          maxLength: 50
+        monthlyIncome:
+          type: number
+          format: decimal
+          minimum: 500
+          maximum: 1000000
+          description: Monthly income of the customer
+        monthlyExpenses:
+          type: number
+          format: decimal
+          description: Monthly expenses of the customer
+          minimum: 0
+          maximum: 500000
+        existingDebt:
+          type: number
+          format: decimal
+          minimum: 0
+          maximum: 10000000
+          description: Existing debt of the customer
+        yearsOfEmployment:
+          type: integer
+          description: Years of employment of the customer
+          minimum: 0
+          maximum: 50
+        debtToIncomeRatio:
+          type: number
+          format: decimal
+          description: Debt to income ratio of the customer
+    PagedCustomerResponse:
+      type: object
+      required:
+        - content
+        - pageNumber
+        - pageSize
+        - totalElements
+        - totalPages
+        - hasNext
+        - hasPrevious
+      properties:
+        content:
+          type: array
+          items:
+            $ref: "#/components/schemas/CustomerResponse"
+          description: List of customers in the current page
+        pageNumber:
+          type: integer
+          minimum: 0
+          description: Current page number (0-indexed)
+        pageSize:
+          type: integer
+          minimum: 1
+          description: Number of items per page
+        totalElements:
+          type: integer
+          format: int64
+          minimum: 0
+          description: Total number of elements across all pages
+        totalPages:
+          type: integer
+          minimum: 0
+          description: Total number of pages
+        hasNext:
+          type: boolean
+          description: Whether there is a next page
+        hasPrevious:
+          type: boolean
+          description: Whether there is a previous page
+
+    CustomerResourceModel:
+      allOf:
+        - $ref: "#/components/schemas/CustomerResponse"
+        - type: object
+          properties:
+            _links:
+              $ref: "#/components/schemas/Links"
+
+    LoanApplicationResourceModel:
+      allOf:
+        - $ref: "#/components/schemas/LoanApplicationResponse"
+        - type: object
+          properties:
+            _links:
+              $ref: "#/components/schemas/Links"
+
+    DecideOnLoanApplicationRequest:
+      type: object
+      required:
+        - decisionType
+        - decidedBy
+      properties:
+        decisionType:
+          $ref: "#/components/schemas/DecisionTypeRequest"
+        notes:
+          type: string
+          description: "Decision notes explaining the reasoning"
+          minLength: 5
+          maxLength: 1000
+        decidedBy:
+          type: string
+          description: "Name or ID of the person who makes the decision"
+          minLength: 2
+          maxLength: 100
+        approvedAmount:
+          $ref: "#/components/schemas/MoneyRequest"
+
+    AcceptLoanOfferRequest:
+      type: object
+      required:
+        - customerId
+      properties:
+        customerId:
+          type: string
+          format: uuid
+          description: "Customer ID of the person who makes the decision"
+    RejectLoanOfferRequest:
+      type: object
+      required:
+        - customerId
+        - reason
+      properties:
+        customerId:
+          type: string
+          format: uuid
+          description: "Customer ID of the person who makes the decision"
+        reason:
+          type: string
+          description: "Reason for rejecting the loan offer"
+          minLength: 5
+          maxLength: 500
+    LoanApplicationRequest:
+      type: object
+      required:
+        - customerId
+        - requestedAmount
+        - loanType
+        - purpose
+      properties:
+        customerId:
+          type: string
+          format: UUID
+          description: "UUID of the customer applying for the loan"
+        requestedAmount:
+          type: number
+          description: "Loan amount requested by the customer"
+        loanType:
+          type: string
+          description: Type of the loan being requested
+        purpose:
+          type: string
+          description: Purpose of the loan
+          minLength: 10
+          maxLength: 500
+    LoanApplicationOfferRequest:
+      type: object
+      required:
+        - offeredAmount
+        - termMonths
+        - originationFee
+      properties:
+        offeredAmount:
+          type: number
+          description: "Loan amount offered to the customer"
+        interestRate:
+          type: number
+          format: decimal
+          description: "Interest rate for the loan offer"
+        termMonths:
+          type: integer
+          description: "Term of the loan in months"
+        originationFee:
+          type: number
+          format: decimal
+          description: "Origination fee for the loan"
+        validUntil:
+          type: string
+          format: date-time
+          description: "Date until which the offer is valid"
+        acceptedAt:
+          type: string
+          format: date-time
+          description: "Date when the offer was accepted"
+        acceptedBy:
+          type: string
+          description: "Name or ID of the person who accepted the offer"
+        status:
+          type: string
+          description: Status of the loan application offer
+    FinancialProfileRequest:
+      type: object
+      required:
+        - monthlyIncome
+        - monthlyExpenses
+        - existingDebt
+        - yearsOfEmployment
+        - debtToIncomeRatio
+      properties:
+        monthlyIncome:
+          type: number
+          format: decimal
+          description: "Monthly income of the customer"
+        monthlyExpenses:
+          type: number
+          format: decimal
+          description: "Monthly expenses of the customer"
+        existingDebt:
+          type: number
+          format: decimal
+          description: "Existing debt of the customer"
+        yearsOfEmployment:
+          type: integer
+          description: "Years of employment of the customer"
+        debtToIncomeRatio:
+          type: number
+          format: decimal
+          description: Debt to income ratio of the customer
+
+    LoanApplicationResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: UUID
+        customerId:
+          type: string
+          format: UUID
+        requestedAmount:
+          type: number
+        loanType:
+          type: string
+        purpose:
+          type: string
+        status:
+          type: string
+        submittedAt:
+          type: string
+
+    LoanApplicationDetailedResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        customerId:
+          type: string
+          format: uuid
+        requestedAmount:
+          type: number
+        loanType:
+          type: string
+        purpose:
+          type: string
+        status:
+          type: string
+        submittedAt:
+          type: string
+          format: date-time
+        riskAssessments:
+          type: array
+          items:
+            $ref: "#/components/schemas/RiskAssessmentResponse"
+        decisions:
+          type: array
+          items:
+            $ref: "#/components/schemas/DecisionResponse"
+        loanOffers:
+          type: array
+          items:
+            $ref: "#/components/schemas/LoanOfferResponse"
+
+    RiskAssessmentResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        creditScore:
+          type: integer
+        riskLevel:
+          type: string
+        isEligible:
+          type: boolean
+        assessedAt:
+          type: string
+          format: date-time
+
+    DecisionResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        decisionType:
+          type: string
+          enum: [APPROVED, REJECTED]
+        notes:
+          type: string
+        decidedBy:
+          type: string
+        decidedAt:
+          type: string
+          format: date-time
+
+    LoanOfferResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        offeredAmount:
+          type: number
+        interestRate:
+          type: number
+        termMonths:
+          type: integer
+        status:
+          type: string
+
+

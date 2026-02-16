@@ -1,0 +1,686 @@
+{
+  "info": {
+    "_postman_id": "4fa2e469-6ddf-4c04-ba08-1cd80028cef3",
+    "name": "Advanced Spring Boot Architecture",
+    "description": "# 🚀 Get started here\n\nThis template guides you through CRUD operations (GET, POST, PUT, DELETE), variables, and tests.\n\n## 🔖 **How to use this template**\n\n#### **Step 1: Send requests**\n\nRESTful APIs allow you to perform CRUD operations using the POST, GET, PUT, and DELETE HTTP methods.\n\nThis collection contains each of these [request](https://learning.postman.com/docs/sending-requests/requests/) types. Open each request and click \"Send\" to see what happens.\n\n#### **Step 2: View responses**\n\nObserve the response tab for status code (200 OK), response time, and size.\n\n#### **Step 3: Send new Body data**\n\nUpdate or add new data in \"Body\" in the POST request. Typically, Body data is also used in PUT request.\n\n```\n{\n    \"name\": \"Add your name in the body\"\n}\n\n ```\n\n#### **Step 4: Update the variable**\n\nVariables enable you to store and reuse values in Postman. We have created a [variable](https://learning.postman.com/docs/sending-requests/variables/) called `base_url` with the sample request [https://postman-api-learner.glitch.me](https://postman-api-learner.glitch.me). Replace it with your API endpoint to customize this collection.\n\n#### **Step 5: Add tests in the \"Scripts\" tab**\n\nAdding tests to your requests can help you confirm that your API is working as expected. You can write test scripts in JavaScript and view the output in the \"Test Results\" tab.\n\n<img src=\"https://content.pstmn.io/fa30ea0a-373d-4545-a668-e7b283cca343/aW1hZ2UucG5n\" alt=\"\" height=\"1530\" width=\"2162\">\n\n## 💪 Pro tips\n\n- Use folders to group related requests and organize the collection.\n    \n- Add more [scripts](https://learning.postman.com/docs/writing-scripts/intro-to-scripts/) to verify if the API works as expected and execute workflows.\n    \n\n## 💡Related templates\n\n[API testing basics](https://go.postman.co/redirect/workspace?type=personal&collectionTemplateId=e9a37a28-055b-49cd-8c7e-97494a21eb54&sourceTemplateId=ddb19591-3097-41cf-82af-c84273e56719)  \n[API documentation](https://go.postman.co/redirect/workspace?type=personal&collectionTemplateId=e9c28f47-1253-44af-a2f3-20dce4da1f18&sourceTemplateId=ddb19591-3097-41cf-82af-c84273e56719)  \n[Authorization methods](https://go.postman.co/redirect/workspace?type=personal&collectionTemplateId=31a9a6ed-4cdf-4ced-984c-d12c9aec1c27&sourceTemplateId=ddb19591-3097-41cf-82af-c84273e56719)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "7450353"
+  },
+  "item": [
+    {
+      "name": "Customer",
+      "item": [
+        {
+          "name": "Get All",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJYN3dXZjdna3pWdV9sNkdlOGhGSld6a2R1MERzSDRab3VJZkIzUFFIaXNVIn0.eyJleHAiOjE3NTc3OTc1NjMsImlhdCI6MTc1Nzc5NjY2MywianRpIjoib25ydHJvOjdhNmIyZGRiLWViMmEtMDU2Ny03ODU4LTBhMjU3Yjc4NmUzYyIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MC9yZWFsbXMvbG9hbi1yZWFsbSIsImF1ZCI6ImFjY291bnQiLCJzdWIiOiI5NTFhMjI4Yy1jMzY0LTQwOGMtYTI2Mi04MmJkY2I3ZmJjM2IiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJsb2Fucy1ldmFsdWF0aW9uLWFwaSIsInNpZCI6IjQ1MGI1NDRmLTA0NGUtNDI0Mi04MmE4LWQ5YTY1MzRhMWNiMiIsImFjciI6IjEiLCJhbGxvd2VkLW9yaWdpbnMiOlsiaHR0cDovL2xvY2FsaG9zdDo5MDkxIl0sInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJkZWZhdWx0LXJvbGVzLWxvYW4tcmVhbG0iLCJvZmZsaW5lX2FjY2VzcyIsInVtYV9hdXRob3JpemF0aW9uIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsibG9hbnMtZXZhbHVhdGlvbi1hcGkiOnsicm9sZXMiOlsiUklTS19BTkFMWVNUIiwiQ1VTVE9NRVJfVklFV0VSIiwiQ1VTVE9NRVJfU0VSVklDRSIsIkxPQU5fT0ZGSUNFUiIsIkxPQU5fQVBQUk9WRVIiXX0sImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwibmFtZSI6Ik9zY2FyIEd1aWxsaW50YSIsInByZWZlcnJlZF91c2VybmFtZSI6Im9ndWlsbGludGEiLCJnaXZlbl9uYW1lIjoiT3NjYXIiLCJmYW1pbHlfbmFtZSI6Ikd1aWxsaW50YSIsImVtYWlsIjoib3NjYXJndWlsbGludGE5M0BvdXRsb29rLmNvbSJ9.U09Q8RCFXBIbhYy3hJYsiDEL8PDqa7ZYmNehR7Y8pSYtF9Y-IpcA2xYeeH_0hIwCU_kM_q2cLeeNgrfYkkI7yGRDsIKImRTwt-uV2WMvs_qa7h8tN_k6_JsrCVBL-mKH1csv6jnrYQaZBtPd--Un2hNzpch5_jG4SBPQpGLxKKeWPW8CihAybpK74FztEezTCM6hiWetyh8oWYXRELlYpvCXn8BJGf1QETO0hCt2zlbBxcKy_eV4oC3qTIWtlohmnv3G_6q-so835nVMY11uPEt1kC2jLaxxwZpXCi_95sh-udjYk0qiNDPQv95dVDGFskEb11MMQrvmGAkjSKzLhQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/customers",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "customers"
+              ]
+            },
+            "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+          },
+          "response": []
+        },
+        {
+          "name": "Search with Pagination",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJYN3dXZjdna3pWdV9sNkdlOGhGSld6a2R1MERzSDRab3VJZkIzUFFIaXNVIn0.eyJleHAiOjE3NTc3OTc1NjMsImlhdCI6MTc1Nzc5NjY2MywianRpIjoib25ydHJvOjdhNmIyZGRiLWViMmEtMDU2Ny03ODU4LTBhMjU3Yjc4NmUzYyIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MC9yZWFsbXMvbG9hbi1yZWFsbSIsImF1ZCI6ImFjY291bnQiLCJzdWIiOiI5NTFhMjI4Yy1jMzY0LTQwOGMtYTI2Mi04MmJkY2I3ZmJjM2IiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJsb2Fucy1ldmFsdWF0aW9uLWFwaSIsInNpZCI6IjQ1MGI1NDRmLTA0NGUtNDI0Mi04MmE4LWQ5YTY1MzRhMWNiMiIsImFjciI6IjEiLCJhbGxvd2VkLW9yaWdpbnMiOlsiaHR0cDovL2xvY2FsaG9zdDo5MDkxIl0sInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJkZWZhdWx0LXJvbGVzLWxvYW4tcmVhbG0iLCJvZmZsaW5lX2FjY2VzcyIsInVtYV9hdXRob3JpemF0aW9uIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsibG9hbnMtZXZhbHVhdGlvbi1hcGkiOnsicm9sZXMiOlsiUklTS19BTkFMWVNUIiwiQ1VTVE9NRVJfVklFV0VSIiwiQ1VTVE9NRVJfU0VSVklDRSIsIkxPQU5fT0ZGSUNFUiIsIkxPQU5fQVBQUk9WRVIiXX0sImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwibmFtZSI6Ik9zY2FyIEd1aWxsaW50YSIsInByZWZlcnJlZF91c2VybmFtZSI6Im9ndWlsbGludGEiLCJnaXZlbl9uYW1lIjoiT3NjYXIiLCJmYW1pbHlfbmFtZSI6Ikd1aWxsaW50YSIsImVtYWlsIjoib3NjYXJndWlsbGludGE5M0BvdXRsb29rLmNvbSJ9.U09Q8RCFXBIbhYy3hJYsiDEL8PDqa7ZYmNehR7Y8pSYtF9Y-IpcA2xYeeH_0hIwCU_kM_q2cLeeNgrfYkkI7yGRDsIKImRTwt-uV2WMvs_qa7h8tN_k6_JsrCVBL-mKH1csv6jnrYQaZBtPd--Un2hNzpch5_jG4SBPQpGLxKKeWPW8CihAybpK74FztEezTCM6hiWetyh8oWYXRELlYpvCXn8BJGf1QETO0hCt2zlbBxcKy_eV4oC3qTIWtlohmnv3G_6q-so835nVMY11uPEt1kC2jLaxxwZpXCi_95sh-udjYk0qiNDPQv95dVDGFskEb11MMQrvmGAkjSKzLhQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/customers/search?page=3&size=5&name=&email&city&state=&country=US&minIncome=2000&maxIncome=15000",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "customers",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "3"
+                },
+                {
+                  "key": "size",
+                  "value": "5"
+                },
+                {
+                  "key": "name",
+                  "value": ""
+                },
+                {
+                  "key": "email",
+                  "value": null
+                },
+                {
+                  "key": "city",
+                  "value": null
+                },
+                {
+                  "key": "state",
+                  "value": ""
+                },
+                {
+                  "key": "country",
+                  "value": "US"
+                },
+                {
+                  "key": "minIncome",
+                  "value": "2000"
+                },
+                {
+                  "key": "maxIncome",
+                  "value": "15000"
+                }
+              ]
+            },
+            "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+          },
+          "response": []
+        },
+        {
+          "name": "Get by Id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJYN3dXZjdna3pWdV9sNkdlOGhGSld6a2R1MERzSDRab3VJZkIzUFFIaXNVIn0.eyJleHAiOjE3NTc3Nzg3NjQsImlhdCI6MTc1Nzc3Nzg2NCwianRpIjoib25ydHJvOjdjYjVjOWJmLWU0MDAtMGY0Yi04OGQzLTRmMGUzMjQwZTUzYSIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MC9yZWFsbXMvbG9hbi1yZWFsbSIsImF1ZCI6ImFjY291bnQiLCJzdWIiOiI5NTFhMjI4Yy1jMzY0LTQwOGMtYTI2Mi04MmJkY2I3ZmJjM2IiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJsb2Fucy1ldmFsdWF0aW9uLWFwaSIsInNpZCI6IjNhNDRjMzU5LWEyY2UtNDVkZC05YmMyLTUwMDc2NjM4Y2MwOSIsImFjciI6IjEiLCJhbGxvd2VkLW9yaWdpbnMiOlsiaHR0cDovL2xvY2FsaG9zdDo5MDkxIl0sInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJkZWZhdWx0LXJvbGVzLWxvYW4tcmVhbG0iLCJvZmZsaW5lX2FjY2VzcyIsInVtYV9hdXRob3JpemF0aW9uIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsibG9hbnMtZXZhbHVhdGlvbi1hcGkiOnsicm9sZXMiOlsiUklTS19BTkFMWVNUIiwiQ1VTVE9NRVJfVklFV0VSIiwiQ1VTVE9NRVJfU0VSVklDRSIsIkxPQU5fT0ZGSUNFUiIsIkxPQU5fQVBQUk9WRVIiXX0sImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwibmFtZSI6Ik9zY2FyIEd1aWxsaW50YSIsInByZWZlcnJlZF91c2VybmFtZSI6Im9ndWlsbGludGEiLCJnaXZlbl9uYW1lIjoiT3NjYXIiLCJmYW1pbHlfbmFtZSI6Ikd1aWxsaW50YSIsImVtYWlsIjoib3NjYXJndWlsbGludGE5M0BvdXRsb29rLmNvbSJ9.Ge8gLsW0Qn6CUlqX1H6TQcsxgGujeacovcCDUaAehePCR7MaMiSFP--nAlPQ9ipmeVcYz3jqOlT5BjphjVAkgpdiD0ChiwcIUAEc0csU9NnoT6trpgIrcFQnXmbtnTeVNZgZ4lNNCZcrZ97g2y6d-0MgT-kEBHFOUWrQqlxWqNwSyIUljUbH2OON9OTOOdOTVUSRFV2ZZr4f_8X27ohsoPG3j5J3-JzpjjrpOMCVaTGUHkaa2f6KHQPxhKUT65aeB1w7qEFbpO7SnYWN6p72z4RXXVAZZWrXjGDUkmWfG0osdIQ-lEXaKJHFhu51qjHAHts3l-RPyA5pQO7ag_6uzw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/customers/0eef399b-3c27-4a2d-955a-bb84426da8e6",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "customers",
+                "0eef399b-3c27-4a2d-955a-bb84426da8e6"
+              ]
+            },
+            "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+          },
+          "response": []
+        },
+        {
+          "name": "Get by Id V2 (Hateoas)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJYN3dXZjdna3pWdV9sNkdlOGhGSld6a2R1MERzSDRab3VJZkIzUFFIaXNVIn0.eyJleHAiOjE3NTc3Nzg3NjQsImlhdCI6MTc1Nzc3Nzg2NCwianRpIjoib25ydHJvOjdjYjVjOWJmLWU0MDAtMGY0Yi04OGQzLTRmMGUzMjQwZTUzYSIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MC9yZWFsbXMvbG9hbi1yZWFsbSIsImF1ZCI6ImFjY291bnQiLCJzdWIiOiI5NTFhMjI4Yy1jMzY0LTQwOGMtYTI2Mi04MmJkY2I3ZmJjM2IiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJsb2Fucy1ldmFsdWF0aW9uLWFwaSIsInNpZCI6IjNhNDRjMzU5LWEyY2UtNDVkZC05YmMyLTUwMDc2NjM4Y2MwOSIsImFjciI6IjEiLCJhbGxvd2VkLW9yaWdpbnMiOlsiaHR0cDovL2xvY2FsaG9zdDo5MDkxIl0sInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJkZWZhdWx0LXJvbGVzLWxvYW4tcmVhbG0iLCJvZmZsaW5lX2FjY2VzcyIsInVtYV9hdXRob3JpemF0aW9uIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsibG9hbnMtZXZhbHVhdGlvbi1hcGkiOnsicm9sZXMiOlsiUklTS19BTkFMWVNUIiwiQ1VTVE9NRVJfVklFV0VSIiwiQ1VTVE9NRVJfU0VSVklDRSIsIkxPQU5fT0ZGSUNFUiIsIkxPQU5fQVBQUk9WRVIiXX0sImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwibmFtZSI6Ik9zY2FyIEd1aWxsaW50YSIsInByZWZlcnJlZF91c2VybmFtZSI6Im9ndWlsbGludGEiLCJnaXZlbl9uYW1lIjoiT3NjYXIiLCJmYW1pbHlfbmFtZSI6Ikd1aWxsaW50YSIsImVtYWlsIjoib3NjYXJndWlsbGludGE5M0BvdXRsb29rLmNvbSJ9.Ge8gLsW0Qn6CUlqX1H6TQcsxgGujeacovcCDUaAehePCR7MaMiSFP--nAlPQ9ipmeVcYz3jqOlT5BjphjVAkgpdiD0ChiwcIUAEc0csU9NnoT6trpgIrcFQnXmbtnTeVNZgZ4lNNCZcrZ97g2y6d-0MgT-kEBHFOUWrQqlxWqNwSyIUljUbH2OON9OTOOdOTVUSRFV2ZZr4f_8X27ohsoPG3j5J3-JzpjjrpOMCVaTGUHkaa2f6KHQPxhKUT65aeB1w7qEFbpO7SnYWN6p72z4RXXVAZZWrXjGDUkmWfG0osdIQ-lEXaKJHFhu51qjHAHts3l-RPyA5pQO7ag_6uzw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url_v2}}/customers/0eef399b-3c27-4a2d-955a-bb84426da8e6/hateoas",
+              "host": [
+                "{{base_url_v2}}"
+              ],
+              "path": [
+                "customers",
+                "0eef399b-3c27-4a2d-955a-bb84426da8e6",
+                "hateoas"
+              ]
+            },
+            "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+          },
+          "response": []
+        },
+        {
+          "name": "Create",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJYN3dXZjdna3pWdV9sNkdlOGhGSld6a2R1MERzSDRab3VJZkIzUFFIaXNVIn0.eyJleHAiOjE3NTc3OTc1NjMsImlhdCI6MTc1Nzc5NjY2MywianRpIjoib25ydHJvOjdhNmIyZGRiLWViMmEtMDU2Ny03ODU4LTBhMjU3Yjc4NmUzYyIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MC9yZWFsbXMvbG9hbi1yZWFsbSIsImF1ZCI6ImFjY291bnQiLCJzdWIiOiI5NTFhMjI4Yy1jMzY0LTQwOGMtYTI2Mi04MmJkY2I3ZmJjM2IiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJsb2Fucy1ldmFsdWF0aW9uLWFwaSIsInNpZCI6IjQ1MGI1NDRmLTA0NGUtNDI0Mi04MmE4LWQ5YTY1MzRhMWNiMiIsImFjciI6IjEiLCJhbGxvd2VkLW9yaWdpbnMiOlsiaHR0cDovL2xvY2FsaG9zdDo5MDkxIl0sInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJkZWZhdWx0LXJvbGVzLWxvYW4tcmVhbG0iLCJvZmZsaW5lX2FjY2VzcyIsInVtYV9hdXRob3JpemF0aW9uIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsibG9hbnMtZXZhbHVhdGlvbi1hcGkiOnsicm9sZXMiOlsiUklTS19BTkFMWVNUIiwiQ1VTVE9NRVJfVklFV0VSIiwiQ1VTVE9NRVJfU0VSVklDRSIsIkxPQU5fT0ZGSUNFUiIsIkxPQU5fQVBQUk9WRVIiXX0sImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwibmFtZSI6Ik9zY2FyIEd1aWxsaW50YSIsInByZWZlcnJlZF91c2VybmFtZSI6Im9ndWlsbGludGEiLCJnaXZlbl9uYW1lIjoiT3NjYXIiLCJmYW1pbHlfbmFtZSI6Ikd1aWxsaW50YSIsImVtYWlsIjoib3NjYXJndWlsbGludGE5M0BvdXRsb29rLmNvbSJ9.U09Q8RCFXBIbhYy3hJYsiDEL8PDqa7ZYmNehR7Y8pSYtF9Y-IpcA2xYeeH_0hIwCU_kM_q2cLeeNgrfYkkI7yGRDsIKImRTwt-uV2WMvs_qa7h8tN_k6_JsrCVBL-mKH1csv6jnrYQaZBtPd--Un2hNzpch5_jG4SBPQpGLxKKeWPW8CihAybpK74FztEezTCM6hiWetyh8oWYXRELlYpvCXn8BJGf1QETO0hCt2zlbBxcKy_eV4oC3qTIWtlohmnv3G_6q-so835nVMY11uPEt1kC2jLaxxwZpXCi_95sh-udjYk0qiNDPQv95dVDGFskEb11MMQrvmGAkjSKzLhQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "  {\r\n    \"firstName\": \"Emily\",\r\n    \"lastName\": \"Moore\",\r\n    \"email\": \"emily.moore@email.com\",\r\n    \"phoneNumber\": \"554459012\",\r\n    \"street\": \"369 Poplar Road\",\r\n    \"city\": \"Atlanta\",\r\n    \"state\": \"GAAAS\",\r\n    \"zipCode\": \"30301\",\r\n    \"country\": \"ARGEN\",\r\n    \"monthlyIncome\": 6500.00,\r\n    \"monthlyExpenses\": 2100.00,\r\n    \"existingDebt\": 975.00,\r\n    \"currency\": \"USD\",\r\n    \"yearsOfEmployment\": 5,\r\n    \"debtToIncomeRatio\": 0.15\r\n  }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/customers",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "customers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Customer Loans",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJYN3dXZjdna3pWdV9sNkdlOGhGSld6a2R1MERzSDRab3VJZkIzUFFIaXNVIn0.eyJleHAiOjE3NTc3Nzg3NjQsImlhdCI6MTc1Nzc3Nzg2NCwianRpIjoib25ydHJvOjdjYjVjOWJmLWU0MDAtMGY0Yi04OGQzLTRmMGUzMjQwZTUzYSIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MC9yZWFsbXMvbG9hbi1yZWFsbSIsImF1ZCI6ImFjY291bnQiLCJzdWIiOiI5NTFhMjI4Yy1jMzY0LTQwOGMtYTI2Mi04MmJkY2I3ZmJjM2IiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJsb2Fucy1ldmFsdWF0aW9uLWFwaSIsInNpZCI6IjNhNDRjMzU5LWEyY2UtNDVkZC05YmMyLTUwMDc2NjM4Y2MwOSIsImFjciI6IjEiLCJhbGxvd2VkLW9yaWdpbnMiOlsiaHR0cDovL2xvY2FsaG9zdDo5MDkxIl0sInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJkZWZhdWx0LXJvbGVzLWxvYW4tcmVhbG0iLCJvZmZsaW5lX2FjY2VzcyIsInVtYV9hdXRob3JpemF0aW9uIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsibG9hbnMtZXZhbHVhdGlvbi1hcGkiOnsicm9sZXMiOlsiUklTS19BTkFMWVNUIiwiQ1VTVE9NRVJfVklFV0VSIiwiQ1VTVE9NRVJfU0VSVklDRSIsIkxPQU5fT0ZGSUNFUiIsIkxPQU5fQVBQUk9WRVIiXX0sImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwibmFtZSI6Ik9zY2FyIEd1aWxsaW50YSIsInByZWZlcnJlZF91c2VybmFtZSI6Im9ndWlsbGludGEiLCJnaXZlbl9uYW1lIjoiT3NjYXIiLCJmYW1pbHlfbmFtZSI6Ikd1aWxsaW50YSIsImVtYWlsIjoib3NjYXJndWlsbGludGE5M0BvdXRsb29rLmNvbSJ9.Ge8gLsW0Qn6CUlqX1H6TQcsxgGujeacovcCDUaAehePCR7MaMiSFP--nAlPQ9ipmeVcYz3jqOlT5BjphjVAkgpdiD0ChiwcIUAEc0csU9NnoT6trpgIrcFQnXmbtnTeVNZgZ4lNNCZcrZ97g2y6d-0MgT-kEBHFOUWrQqlxWqNwSyIUljUbH2OON9OTOOdOTVUSRFV2ZZr4f_8X27ohsoPG3j5J3-JzpjjrpOMCVaTGUHkaa2f6KHQPxhKUT65aeB1w7qEFbpO7SnYWN6p72z4RXXVAZZWrXjGDUkmWfG0osdIQ-lEXaKJHFhu51qjHAHts3l-RPyA5pQO7ag_6uzw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/customers/0eef399b-3c27-4a2d-955a-bb84426da8e6/loan-applications",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "customers",
+                "0eef399b-3c27-4a2d-955a-bb84426da8e6",
+                "loan-applications"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "LoanApplication",
+      "item": [
+        {
+          "name": "Decide",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJYN3dXZjdna3pWdV9sNkdlOGhGSld6a2R1MERzSDRab3VJZkIzUFFIaXNVIn0.eyJleHAiOjE3NTc3OTc1NjMsImlhdCI6MTc1Nzc5NjY2MywianRpIjoib25ydHJvOjdhNmIyZGRiLWViMmEtMDU2Ny03ODU4LTBhMjU3Yjc4NmUzYyIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MC9yZWFsbXMvbG9hbi1yZWFsbSIsImF1ZCI6ImFjY291bnQiLCJzdWIiOiI5NTFhMjI4Yy1jMzY0LTQwOGMtYTI2Mi04MmJkY2I3ZmJjM2IiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJsb2Fucy1ldmFsdWF0aW9uLWFwaSIsInNpZCI6IjQ1MGI1NDRmLTA0NGUtNDI0Mi04MmE4LWQ5YTY1MzRhMWNiMiIsImFjciI6IjEiLCJhbGxvd2VkLW9yaWdpbnMiOlsiaHR0cDovL2xvY2FsaG9zdDo5MDkxIl0sInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJkZWZhdWx0LXJvbGVzLWxvYW4tcmVhbG0iLCJvZmZsaW5lX2FjY2VzcyIsInVtYV9hdXRob3JpemF0aW9uIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsibG9hbnMtZXZhbHVhdGlvbi1hcGkiOnsicm9sZXMiOlsiUklTS19BTkFMWVNUIiwiQ1VTVE9NRVJfVklFV0VSIiwiQ1VTVE9NRVJfU0VSVklDRSIsIkxPQU5fT0ZGSUNFUiIsIkxPQU5fQVBQUk9WRVIiXX0sImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwibmFtZSI6Ik9zY2FyIEd1aWxsaW50YSIsInByZWZlcnJlZF91c2VybmFtZSI6Im9ndWlsbGludGEiLCJnaXZlbl9uYW1lIjoiT3NjYXIiLCJmYW1pbHlfbmFtZSI6Ikd1aWxsaW50YSIsImVtYWlsIjoib3NjYXJndWlsbGludGE5M0BvdXRsb29rLmNvbSJ9.U09Q8RCFXBIbhYy3hJYsiDEL8PDqa7ZYmNehR7Y8pSYtF9Y-IpcA2xYeeH_0hIwCU_kM_q2cLeeNgrfYkkI7yGRDsIKImRTwt-uV2WMvs_qa7h8tN_k6_JsrCVBL-mKH1csv6jnrYQaZBtPd--Un2hNzpch5_jG4SBPQpGLxKKeWPW8CihAybpK74FztEezTCM6hiWetyh8oWYXRELlYpvCXn8BJGf1QETO0hCt2zlbBxcKy_eV4oC3qTIWtlohmnv3G_6q-so835nVMY11uPEt1kC2jLaxxwZpXCi_95sh-udjYk0qiNDPQv95dVDGFskEb11MMQrvmGAkjSKzLhQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"decisionType\": \"APPROVED\",\r\n    \"notes\": \"Application loan approved\",\r\n    \"decidedBy\": \"John Doe\",\r\n    \"approvedAmount\": {\r\n        \"amount\": 1500.00,\r\n        \"currency\": \"USD\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/loan-applications/f8a54495-15ad-47ac-8563-830ae4bd7b01/decision",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "loan-applications",
+                "f8a54495-15ad-47ac-8563-830ae4bd7b01",
+                "decision"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By Status",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJYN3dXZjdna3pWdV9sNkdlOGhGSld6a2R1MERzSDRab3VJZkIzUFFIaXNVIn0.eyJleHAiOjE3NTc3OTc1NjMsImlhdCI6MTc1Nzc5NjY2MywianRpIjoib25ydHJvOjdhNmIyZGRiLWViMmEtMDU2Ny03ODU4LTBhMjU3Yjc4NmUzYyIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MC9yZWFsbXMvbG9hbi1yZWFsbSIsImF1ZCI6ImFjY291bnQiLCJzdWIiOiI5NTFhMjI4Yy1jMzY0LTQwOGMtYTI2Mi04MmJkY2I3ZmJjM2IiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJsb2Fucy1ldmFsdWF0aW9uLWFwaSIsInNpZCI6IjQ1MGI1NDRmLTA0NGUtNDI0Mi04MmE4LWQ5YTY1MzRhMWNiMiIsImFjciI6IjEiLCJhbGxvd2VkLW9yaWdpbnMiOlsiaHR0cDovL2xvY2FsaG9zdDo5MDkxIl0sInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJkZWZhdWx0LXJvbGVzLWxvYW4tcmVhbG0iLCJvZmZsaW5lX2FjY2VzcyIsInVtYV9hdXRob3JpemF0aW9uIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsibG9hbnMtZXZhbHVhdGlvbi1hcGkiOnsicm9sZXMiOlsiUklTS19BTkFMWVNUIiwiQ1VTVE9NRVJfVklFV0VSIiwiQ1VTVE9NRVJfU0VSVklDRSIsIkxPQU5fT0ZGSUNFUiIsIkxPQU5fQVBQUk9WRVIiXX0sImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwibmFtZSI6Ik9zY2FyIEd1aWxsaW50YSIsInByZWZlcnJlZF91c2VybmFtZSI6Im9ndWlsbGludGEiLCJnaXZlbl9uYW1lIjoiT3NjYXIiLCJmYW1pbHlfbmFtZSI6Ikd1aWxsaW50YSIsImVtYWlsIjoib3NjYXJndWlsbGludGE5M0BvdXRsb29rLmNvbSJ9.U09Q8RCFXBIbhYy3hJYsiDEL8PDqa7ZYmNehR7Y8pSYtF9Y-IpcA2xYeeH_0hIwCU_kM_q2cLeeNgrfYkkI7yGRDsIKImRTwt-uV2WMvs_qa7h8tN_k6_JsrCVBL-mKH1csv6jnrYQaZBtPd--Un2hNzpch5_jG4SBPQpGLxKKeWPW8CihAybpK74FztEezTCM6hiWetyh8oWYXRELlYpvCXn8BJGf1QETO0hCt2zlbBxcKy_eV4oC3qTIWtlohmnv3G_6q-so835nVMY11uPEt1kC2jLaxxwZpXCi_95sh-udjYk0qiNDPQv95dVDGFskEb11MMQrvmGAkjSKzLhQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/loan-applications?status=APPROVED",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "loan-applications"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "APPROVED"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Submit",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJYN3dXZjdna3pWdV9sNkdlOGhGSld6a2R1MERzSDRab3VJZkIzUFFIaXNVIn0.eyJleHAiOjE3NTc3OTc1NjMsImlhdCI6MTc1Nzc5NjY2MywianRpIjoib25ydHJvOjdhNmIyZGRiLWViMmEtMDU2Ny03ODU4LTBhMjU3Yjc4NmUzYyIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MC9yZWFsbXMvbG9hbi1yZWFsbSIsImF1ZCI6ImFjY291bnQiLCJzdWIiOiI5NTFhMjI4Yy1jMzY0LTQwOGMtYTI2Mi04MmJkY2I3ZmJjM2IiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJsb2Fucy1ldmFsdWF0aW9uLWFwaSIsInNpZCI6IjQ1MGI1NDRmLTA0NGUtNDI0Mi04MmE4LWQ5YTY1MzRhMWNiMiIsImFjciI6IjEiLCJhbGxvd2VkLW9yaWdpbnMiOlsiaHR0cDovL2xvY2FsaG9zdDo5MDkxIl0sInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJkZWZhdWx0LXJvbGVzLWxvYW4tcmVhbG0iLCJvZmZsaW5lX2FjY2VzcyIsInVtYV9hdXRob3JpemF0aW9uIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsibG9hbnMtZXZhbHVhdGlvbi1hcGkiOnsicm9sZXMiOlsiUklTS19BTkFMWVNUIiwiQ1VTVE9NRVJfVklFV0VSIiwiQ1VTVE9NRVJfU0VSVklDRSIsIkxPQU5fT0ZGSUNFUiIsIkxPQU5fQVBQUk9WRVIiXX0sImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwibmFtZSI6Ik9zY2FyIEd1aWxsaW50YSIsInByZWZlcnJlZF91c2VybmFtZSI6Im9ndWlsbGludGEiLCJnaXZlbl9uYW1lIjoiT3NjYXIiLCJmYW1pbHlfbmFtZSI6Ikd1aWxsaW50YSIsImVtYWlsIjoib3NjYXJndWlsbGludGE5M0BvdXRsb29rLmNvbSJ9.U09Q8RCFXBIbhYy3hJYsiDEL8PDqa7ZYmNehR7Y8pSYtF9Y-IpcA2xYeeH_0hIwCU_kM_q2cLeeNgrfYkkI7yGRDsIKImRTwt-uV2WMvs_qa7h8tN_k6_JsrCVBL-mKH1csv6jnrYQaZBtPd--Un2hNzpch5_jG4SBPQpGLxKKeWPW8CihAybpK74FztEezTCM6hiWetyh8oWYXRELlYpvCXn8BJGf1QETO0hCt2zlbBxcKy_eV4oC3qTIWtlohmnv3G_6q-so835nVMY11uPEt1kC2jLaxxwZpXCi_95sh-udjYk0qiNDPQv95dVDGFskEb11MMQrvmGAkjSKzLhQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"customerId\": \"0eef399b-3c27-4a2d-955a-bb84426da8e6\",\r\n    \"requestedAmount\": 1500.00,\r\n    \"loanType\": \"PERSONAL\",\r\n    \"purpose\": \"Personal Purpose 08 de febrero - advanced boot\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/loan-applications/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "loan-applications",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get by Id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJYN3dXZjdna3pWdV9sNkdlOGhGSld6a2R1MERzSDRab3VJZkIzUFFIaXNVIn0.eyJleHAiOjE3NTc3Nzg3NjQsImlhdCI6MTc1Nzc3Nzg2NCwianRpIjoib25ydHJvOjdjYjVjOWJmLWU0MDAtMGY0Yi04OGQzLTRmMGUzMjQwZTUzYSIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MC9yZWFsbXMvbG9hbi1yZWFsbSIsImF1ZCI6ImFjY291bnQiLCJzdWIiOiI5NTFhMjI4Yy1jMzY0LTQwOGMtYTI2Mi04MmJkY2I3ZmJjM2IiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJsb2Fucy1ldmFsdWF0aW9uLWFwaSIsInNpZCI6IjNhNDRjMzU5LWEyY2UtNDVkZC05YmMyLTUwMDc2NjM4Y2MwOSIsImFjciI6IjEiLCJhbGxvd2VkLW9yaWdpbnMiOlsiaHR0cDovL2xvY2FsaG9zdDo5MDkxIl0sInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJkZWZhdWx0LXJvbGVzLWxvYW4tcmVhbG0iLCJvZmZsaW5lX2FjY2VzcyIsInVtYV9hdXRob3JpemF0aW9uIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsibG9hbnMtZXZhbHVhdGlvbi1hcGkiOnsicm9sZXMiOlsiUklTS19BTkFMWVNUIiwiQ1VTVE9NRVJfVklFV0VSIiwiQ1VTVE9NRVJfU0VSVklDRSIsIkxPQU5fT0ZGSUNFUiIsIkxPQU5fQVBQUk9WRVIiXX0sImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwibmFtZSI6Ik9zY2FyIEd1aWxsaW50YSIsInByZWZlcnJlZF91c2VybmFtZSI6Im9ndWlsbGludGEiLCJnaXZlbl9uYW1lIjoiT3NjYXIiLCJmYW1pbHlfbmFtZSI6Ikd1aWxsaW50YSIsImVtYWlsIjoib3NjYXJndWlsbGludGE5M0BvdXRsb29rLmNvbSJ9.Ge8gLsW0Qn6CUlqX1H6TQcsxgGujeacovcCDUaAehePCR7MaMiSFP--nAlPQ9ipmeVcYz3jqOlT5BjphjVAkgpdiD0ChiwcIUAEc0csU9NnoT6trpgIrcFQnXmbtnTeVNZgZ4lNNCZcrZ97g2y6d-0MgT-kEBHFOUWrQqlxWqNwSyIUljUbH2OON9OTOOdOTVUSRFV2ZZr4f_8X27ohsoPG3j5J3-JzpjjrpOMCVaTGUHkaa2f6KHQPxhKUT65aeB1w7qEFbpO7SnYWN6p72z4RXXVAZZWrXjGDUkmWfG0osdIQ-lEXaKJHFhu51qjHAHts3l-RPyA5pQO7ag_6uzw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/loan-applications/159e1e42-3182-47ea-9539-d1797ec59333",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "loan-applications",
+                "159e1e42-3182-47ea-9539-d1797ec59333"
+              ]
+            },
+            "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+          },
+          "response": []
+        },
+        {
+          "name": "Search",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJYN3dXZjdna3pWdV9sNkdlOGhGSld6a2R1MERzSDRab3VJZkIzUFFIaXNVIn0.eyJleHAiOjE3NTc3Nzg3NjQsImlhdCI6MTc1Nzc3Nzg2NCwianRpIjoib25ydHJvOjdjYjVjOWJmLWU0MDAtMGY0Yi04OGQzLTRmMGUzMjQwZTUzYSIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MC9yZWFsbXMvbG9hbi1yZWFsbSIsImF1ZCI6ImFjY291bnQiLCJzdWIiOiI5NTFhMjI4Yy1jMzY0LTQwOGMtYTI2Mi04MmJkY2I3ZmJjM2IiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJsb2Fucy1ldmFsdWF0aW9uLWFwaSIsInNpZCI6IjNhNDRjMzU5LWEyY2UtNDVkZC05YmMyLTUwMDc2NjM4Y2MwOSIsImFjciI6IjEiLCJhbGxvd2VkLW9yaWdpbnMiOlsiaHR0cDovL2xvY2FsaG9zdDo5MDkxIl0sInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJkZWZhdWx0LXJvbGVzLWxvYW4tcmVhbG0iLCJvZmZsaW5lX2FjY2VzcyIsInVtYV9hdXRob3JpemF0aW9uIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsibG9hbnMtZXZhbHVhdGlvbi1hcGkiOnsicm9sZXMiOlsiUklTS19BTkFMWVNUIiwiQ1VTVE9NRVJfVklFV0VSIiwiQ1VTVE9NRVJfU0VSVklDRSIsIkxPQU5fT0ZGSUNFUiIsIkxPQU5fQVBQUk9WRVIiXX0sImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwibmFtZSI6Ik9zY2FyIEd1aWxsaW50YSIsInByZWZlcnJlZF91c2VybmFtZSI6Im9ndWlsbGludGEiLCJnaXZlbl9uYW1lIjoiT3NjYXIiLCJmYW1pbHlfbmFtZSI6Ikd1aWxsaW50YSIsImVtYWlsIjoib3NjYXJndWlsbGludGE5M0BvdXRsb29rLmNvbSJ9.Ge8gLsW0Qn6CUlqX1H6TQcsxgGujeacovcCDUaAehePCR7MaMiSFP--nAlPQ9ipmeVcYz3jqOlT5BjphjVAkgpdiD0ChiwcIUAEc0csU9NnoT6trpgIrcFQnXmbtnTeVNZgZ4lNNCZcrZ97g2y6d-0MgT-kEBHFOUWrQqlxWqNwSyIUljUbH2OON9OTOOdOTVUSRFV2ZZr4f_8X27ohsoPG3j5J3-JzpjjrpOMCVaTGUHkaa2f6KHQPxhKUT65aeB1w7qEFbpO7SnYWN6p72z4RXXVAZZWrXjGDUkmWfG0osdIQ-lEXaKJHFhu51qjHAHts3l-RPyA5pQO7ag_6uzw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/loan-applications/search?minAmount=10&maxAmount=2000&status=APPROVED&customerName=John&customerId=&submittedAfter=2024-01-01T00:00:00-05:00&submittedBefore=2026-05-05T00:00:00-05:00",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "loan-applications",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "minAmount",
+                  "value": "10"
+                },
+                {
+                  "key": "maxAmount",
+                  "value": "2000"
+                },
+                {
+                  "key": "status",
+                  "value": "APPROVED"
+                },
+                {
+                  "key": "customerName",
+                  "value": "John"
+                },
+                {
+                  "key": "customerId",
+                  "value": ""
+                },
+                {
+                  "key": "submittedAfter",
+                  "value": "2024-01-01T00:00:00-05:00"
+                },
+                {
+                  "key": "submittedBefore",
+                  "value": "2026-05-05T00:00:00-05:00"
+                }
+              ]
+            },
+            "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "RiskAssessment",
+      "item": [
+        {
+          "name": "Perform Risk Assessment",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJYN3dXZjdna3pWdV9sNkdlOGhGSld6a2R1MERzSDRab3VJZkIzUFFIaXNVIn0.eyJleHAiOjE3NTc3OTc1NjMsImlhdCI6MTc1Nzc5NjY2MywianRpIjoib25ydHJvOjdhNmIyZGRiLWViMmEtMDU2Ny03ODU4LTBhMjU3Yjc4NmUzYyIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MC9yZWFsbXMvbG9hbi1yZWFsbSIsImF1ZCI6ImFjY291bnQiLCJzdWIiOiI5NTFhMjI4Yy1jMzY0LTQwOGMtYTI2Mi04MmJkY2I3ZmJjM2IiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJsb2Fucy1ldmFsdWF0aW9uLWFwaSIsInNpZCI6IjQ1MGI1NDRmLTA0NGUtNDI0Mi04MmE4LWQ5YTY1MzRhMWNiMiIsImFjciI6IjEiLCJhbGxvd2VkLW9yaWdpbnMiOlsiaHR0cDovL2xvY2FsaG9zdDo5MDkxIl0sInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJkZWZhdWx0LXJvbGVzLWxvYW4tcmVhbG0iLCJvZmZsaW5lX2FjY2VzcyIsInVtYV9hdXRob3JpemF0aW9uIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsibG9hbnMtZXZhbHVhdGlvbi1hcGkiOnsicm9sZXMiOlsiUklTS19BTkFMWVNUIiwiQ1VTVE9NRVJfVklFV0VSIiwiQ1VTVE9NRVJfU0VSVklDRSIsIkxPQU5fT0ZGSUNFUiIsIkxPQU5fQVBQUk9WRVIiXX0sImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwibmFtZSI6Ik9zY2FyIEd1aWxsaW50YSIsInByZWZlcnJlZF91c2VybmFtZSI6Im9ndWlsbGludGEiLCJnaXZlbl9uYW1lIjoiT3NjYXIiLCJmYW1pbHlfbmFtZSI6Ikd1aWxsaW50YSIsImVtYWlsIjoib3NjYXJndWlsbGludGE5M0BvdXRsb29rLmNvbSJ9.U09Q8RCFXBIbhYy3hJYsiDEL8PDqa7ZYmNehR7Y8pSYtF9Y-IpcA2xYeeH_0hIwCU_kM_q2cLeeNgrfYkkI7yGRDsIKImRTwt-uV2WMvs_qa7h8tN_k6_JsrCVBL-mKH1csv6jnrYQaZBtPd--Un2hNzpch5_jG4SBPQpGLxKKeWPW8CihAybpK74FztEezTCM6hiWetyh8oWYXRELlYpvCXn8BJGf1QETO0hCt2zlbBxcKy_eV4oC3qTIWtlohmnv3G_6q-so835nVMY11uPEt1kC2jLaxxwZpXCi_95sh-udjYk0qiNDPQv95dVDGFskEb11MMQrvmGAkjSKzLhQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/loan-applications/841e646d-8a79-49ab-a4be-758b2e87d9bd/risk-assessment",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "loan-applications",
+                "841e646d-8a79-49ab-a4be-758b2e87d9bd",
+                "risk-assessment"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "LoanOffer",
+      "item": [
+        {
+          "name": "Submit Offer",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"offeredAmount\": 900,\r\n    \"interestRate\": 5.8,\r\n    \"termMonths\": 8,\r\n    \"originationFee\": 111,\r\n    \"validUntil\": \"2026-10-12T23:59:59Z\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/loan-applications/f8a54495-15ad-47ac-8563-830ae4bd7b01/loan-application-offer",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "loan-applications",
+                "f8a54495-15ad-47ac-8563-830ae4bd7b01",
+                "loan-application-offer"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Accept Offer",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/loan-applications/f8a54495-15ad-47ac-8563-830ae4bd7b01/offers/f96deb1c-633f-4f4b-b025-c9c4ca57ab26/accept",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "loan-applications",
+                "f8a54495-15ad-47ac-8563-830ae4bd7b01",
+                "offers",
+                "f96deb1c-633f-4f4b-b025-c9c4ca57ab26",
+                "accept"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reject Offer",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/loan-applications/e7b2f941-2b01-498f-aa71-f4e2dfe42994/loan-application-offer",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "loan-applications",
+                "e7b2f941-2b01-498f-aa71-f4e2dfe42994",
+                "loan-application-offer"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "id",
+      "value": "1"
+    },
+    {
+      "key": "base_url",
+      "value": "http://localhost:9091/loans-evaluation-api/api/v1"
+    },
+    {
+      "key": "base_url_v2",
+      "value": ""
+    }
+  ]
+}

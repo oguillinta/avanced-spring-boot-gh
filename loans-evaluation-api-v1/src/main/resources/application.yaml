@@ -1,0 +1,75 @@
+server:
+  port: 9099
+  servlet.context-path: /loans-evaluation-api
+
+spring:
+  application:
+    name: loans-evaluation-api
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/loan_evaluation_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username:
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQL8Dialect
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username:
+    password:
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+        debug: false
+
+email:
+  from: noreply@loansevaluation.com
+  support: support@loansevaluation.com
+  app-url: https://loansevaluation.com
+
+feature:
+  email-notifications:
+    enabled: true
+
+# OTP Configuration
+otp:
+  expiration: 300 # 5 minutes in seconds
+  length: 6 # 6-digit code
+
+  # Keycloak
+#  security:
+#    oauth2:
+#      resourceserver:
+#        jwt:
+#          jwk-set-uri: http://localhost:8080/realms/loan-realm/protocol/openid-connect/certs
+
+keycloak:
+  resource: loans-evaluation-api
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.jdbc.BasicBinder: TRACE
+    com.zaxxer.hikari: INFO
+
+  datasource:
+    security:
+      hikari:
+        pool-name: SecurityDS
+    security-legacy:
+      hikari:
+        pool-name: LegacySecurityDS
